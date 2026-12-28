@@ -1,7 +1,7 @@
 ---
 layout: page
 title: YES Symposium
-description: Young Emerging Scientists in Computational Chemistry (Since 2012)
+description: Young Emerging Scientists in Computational Chemistry
 permalink: /yes-symposium/
 nav: true
 nav_order: 5
@@ -70,9 +70,9 @@ symposia:
 
 {% include smcc_style.liquid %}
 
-<p class="post-description yes-description"><b>Y</b>oung <b>E</b>merging <b>S</b>cientists in Computational Chemistry (Since 2012)</p>
+<p class="post-description yes-description"><b>Y</b>oung <b>E</b>merging <b>S</b>cientists in Computational Chemistry</p>
 
-<p class="yes-organizers"><b>주최</b>&nbsp; {{ page.organizers | join: " · " }}</p>
+<p class="yes-organizers"><span class="yes-org-label">주최</span>{% for o in page.organizers %}<span class="yes-org">{{ o }}</span>{% unless forloop.last %}<span class="yes-org-sep"> · </span>{% endunless %}{% endfor %}</p>
 
 {% assign now = site.time | date: '%Y%m' | plus: 0 %}
 <div class="tl">
@@ -115,7 +115,16 @@ symposia:
   :root { --yes-accent: #082d78; } /* SMCC logo navy: Sogang-hosted entries, upcoming badge */
   html[data-theme='dark'] { --yes-accent: #8fb0f0; }
   .yes-organizers, .tl { word-break: keep-all; }
-  .yes-organizers { line-height: 1.8; margin-bottom: 0; }
+  .yes-organizers { line-height: 1.8; margin-bottom: 0; text-align: right; font-weight: 700; }
+  .yes-org-label { margin-right: 0.6rem; }
+  .yes-org { white-space: nowrap; }
+  .yes-org-sep { font-weight: 300; color: var(--global-text-color-light); }
+  @media (max-width: 576px) {
+    /* wrapped line: no dangling separator, names spaced instead */
+    .yes-organizers { display: flex; flex-wrap: wrap; justify-content: flex-end; column-gap: 0.9rem; }
+    .yes-org-label { margin-right: 0; }
+    .yes-org-sep { display: none; }
+  }
 
   .tl { margin-top: 3rem; }
   /* Timeline: date | dot on a vertical line | venue, speakers, photos */
