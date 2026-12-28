@@ -1,7 +1,7 @@
 ---
 layout: page
 title: YES Symposium
-description: Young / Emerging / Scientists in Computational Chemistry (Since 2012)
+description: Young Emerging Scientists in Computational Chemistry (Since 2012)
 permalink: /yes-symposium/
 nav: true
 nav_order: 5
@@ -67,6 +67,8 @@ symposia:
 
 {% include smcc_style.liquid %}
 
+<p class="post-description yes-description"><b>Y</b>oung <b>E</b>merging <b>S</b>cientists in Computational Chemistry (Since 2012)</p>
+
 <p class="yes-organizers"><b>주최</b>&nbsp; {{ page.organizers | join: " · " }}</p>
 
 {% for s in page.symposia %}
@@ -94,6 +96,16 @@ symposia:
 {% endfor %}
 
 <style>
+  /* Header description is replaced by .yes-description (bold Y/E/S); front-matter description stays plain for meta tags */
+  .post-header .post-description {
+    display: none;
+  }
+  .post article > p.yes-description {
+    line-height: 1.5;
+  }
+  .yes-description b {
+    font-weight: 700;
+  }
   .yes-organizers,
   .yes-entry {
     word-break: keep-all;
