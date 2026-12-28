@@ -12,6 +12,9 @@ organizers:
   - 이화여대 김준수 교수
   - 한양대 김형준 교수
 
+# Years before early_before (no speakers listed) are shown as compact one-line entries.
+early_before: 2018
+
 # Newest first. speakers: invited talks. links: optional {text, url}.
 # photos: optional rows of {f, r} (files in assets/img/smcc/yes/, r = width / height),
 # arranged as on the Pictures page — a one-photo row is shown large and centered.
@@ -71,62 +74,79 @@ symposia:
 
 <p class="yes-organizers"><b>주최</b>&nbsp; {{ page.organizers | join: " · " }}</p>
 
+{% assign now = site.time | date: '%Y%m' | plus: 0 %}
+<div class="tl">
 {% for s in page.symposia %}
-
-<div class="yes-entry">
-  <h3>{{ s.date }} {{ s.venue }}</h3>
-  {% if s.speakers %}
-  <p class="yes-speakers"><span class="yes-label">초청 강연</span> {{ s.speakers | join: ", " }}</p>
-  {% endif %}
-  {% if s.links %}
-  <p class="yes-links">{% for l in s.links %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.text }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
-  {% endif %}
-  {% for row in s.photos %}
-  <div class="smcc-photo-row{% if row.size == 1 %} smcc-photo-big{% endif %}">
-    {% for photo in row %}
-      <div style="flex: {{ photo.r }} 1 0;">
-        {% assign path = 'assets/img/smcc/yes/' | append: photo.f %}
-        {% assign alt = 'YES Symposium ' | append: s.date | append: ' ' | append: s.venue %}
-        {% include figure.liquid path=path class="img-fluid rounded z-depth-1" alt=alt zoomable=true %}
+  {% assign parts = s.date | split: '. ' %}
+  {% assign y = parts[0] | plus: 0 %}
+  {% assign m = parts[1] | remove: '.' | plus: 0 %}
+  {% assign key = y | times: 100 | plus: m %}
+  <div class="tl-item{% if y < page.early_before %} tl-compact{% endif %}{% if s.venue contains '서강' %} yes-sogang{% endif %}">
+    <div class="tl-date">{{ s.date }}</div>
+    <div class="tl-body">
+      <div class="yes-venue-line">
+        <span class="yes-venue">{{ s.venue }}</span>
+        {% if key >= now %}<span class="yes-badge">예정</span>{% endif %}
+        {% for l in s.links %}<a class="yes-link" href="{{ l.url }}" target="_blank" rel="noopener">{{ l.text }} ↗</a>{% endfor %}
       </div>
-    {% endfor %}
+      {% if s.speakers %}
+        <div class="yes-speakers"><span class="yes-label">초청 강연</span><ul>{% for sp in s.speakers %}<li>{{ sp }}</li>{% endfor %}</ul></div>
+      {% endif %}
+      {% for row in s.photos %}
+        <div class="smcc-photo-row{% if row.size == 1 %} smcc-photo-big{% endif %}">
+          {% for photo in row %}
+            <div style="flex: {{ photo.r }} 1 0;">
+              {% assign path = 'assets/img/smcc/yes/' | append: photo.f %}
+              {% include figure.liquid path=path class="img-fluid rounded z-depth-1" alt=s.venue zoomable=true %}
+            </div>
+          {% endfor %}
+        </div>
+      {% endfor %}
+    </div>
   </div>
-  {% endfor %}
-</div>
 {% endfor %}
+</div>
 
 <style>
   /* Header description is replaced by .yes-description (bold Y/E/S); front-matter description stays plain for meta tags */
-  .post-header .post-description {
-    display: none;
+  .post-header .post-description { display: none; }
+  .post article > p.yes-description { line-height: 1.5; }
+  .yes-description b { font-weight: 700; }
+  :root { --yes-accent: #082d78; } /* SMCC logo navy: Sogang-hosted entries, upcoming badge */
+  html[data-theme='dark'] { --yes-accent: #8fb0f0; }
+  .yes-organizers, .tl { word-break: keep-all; }
+  .yes-organizers { line-height: 1.8; margin-bottom: 0; }
+
+  .tl { margin-top: 3rem; }
+  /* Timeline: date | dot on a vertical line | venue, speakers, photos */
+  .tl-item { display: grid; grid-template-columns: 5.5rem 1fr; column-gap: 1.5rem; }
+  .tl-date { text-align: right; color: var(--global-text-color-light); font-size: 1.05rem; line-height: 1.75; white-space: nowrap; }
+  .tl-body { position: relative; border-left: 2px solid var(--global-divider-color); padding: 0 0 2rem 1.5rem; }
+  .tl-body::before {
+    content: ''; position: absolute; left: -7px; top: 0.6rem; width: 12px; height: 12px; border-radius: 50%;
+    background: var(--global-bg-color); border: 2px solid var(--global-text-color-light);
   }
-  .post article > p.yes-description {
-    line-height: 1.5;
-  }
-  .yes-description b {
-    font-weight: 700;
-  }
-  .yes-organizers,
-  .yes-entry {
-    word-break: keep-all;
-  }
-  .yes-organizers {
-    line-height: 1.8;
-    margin-bottom: 0;
-  }
-  .yes-entry {
-    margin-top: 2.5rem;
-  }
-  .yes-entry h3 {
-    margin-bottom: 0.5rem;
-  }
-  .yes-speakers,
-  .yes-links {
-    line-height: 1.8;
-    margin-bottom: 0;
-  }
-  .yes-label {
-    font-weight: 700;
-    margin-right: 0.4rem;
+  .yes-sogang .tl-body::before { background: var(--yes-accent); border-color: var(--yes-accent); }
+  .tl-compact .tl-body { padding-bottom: 0.6rem; }
+  .tl-compact .tl-date, .tl-compact .yes-venue { font-size: 1rem; }
+  .tl-compact .tl-body::before { width: 8px; height: 8px; left: -5px; top: 0.6rem; }
+  .tl-item:last-child .tl-body { border-left-color: transparent; }
+
+  .yes-venue-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.6rem; }
+  .yes-venue { font-size: 1.2rem; line-height: 1.6; }
+  .yes-sogang .yes-venue { color: var(--yes-accent); font-weight: 500; }
+  .yes-badge { font-size: 0.75rem; font-weight: 500; color: #fff; background: var(--yes-accent); border-radius: 999px; padding: 0.1rem 0.6rem; position: relative; top: -0.1rem; }
+  html[data-theme='dark'] .yes-badge { color: #1c1c1d; }
+  .yes-link { margin-left: auto; font-size: 0.95rem; }
+  .yes-speakers { display: flex; gap: 0.8rem; line-height: 1.8; margin-top: 0.15rem; }
+  .yes-label { font-weight: 700; white-space: nowrap; }
+  .yes-speakers li { white-space: nowrap; }
+  .yes-speakers ul { list-style: none; padding: 0; margin: 0; }
+  .tl-body .smcc-photo-row { margin-top: 0.8rem; }
+  @media (max-width: 576px) {
+    .tl-item { grid-template-columns: 4.3rem 1fr; column-gap: 1rem; }
+    .tl-date { font-size: 0.9rem; }
+    .tl-body { padding-left: 1rem; }
+    .tl-body .smcc-photo-big { width: 100%; }
   }
 </style>
