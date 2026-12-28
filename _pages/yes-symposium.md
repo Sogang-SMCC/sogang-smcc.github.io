@@ -70,7 +70,7 @@ symposia:
 
 {% include smcc_style.liquid %}
 
-<p class="post-description yes-description"><b>Y</b>oung <b>E</b>merging <b>S</b>cientists in Computational Chemistry</p>
+<p class="post-description yes-description"><span><b>Y</b>oung <b>E</b>merging <b>S</b>cientists in Computational Chemistry</span><span class="yes-since">Since 2012</span></p>
 
 <p class="yes-organizers"><span class="yes-org-label">주최</span>{% for o in page.organizers %}<span class="yes-org">{{ o }}</span>{% unless forloop.last %}<span class="yes-org-sep"> · </span>{% endunless %}{% endfor %}</p>
 
@@ -118,6 +118,8 @@ symposia:
   .yes-organizers { line-height: 1.8; margin-bottom: 0; text-align: right; font-weight: 700; }
   .yes-org-label { margin-right: 0.6rem; }
   .yes-org { white-space: nowrap; }
+  .post article > p.yes-description { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 1rem; }
+  .yes-since { margin-left: auto; white-space: nowrap; }
   .yes-org-sep { font-weight: 300; color: var(--global-text-color-light); }
   @media (max-width: 576px) {
     /* wrapped line: no dangling separator, names spaced instead */
